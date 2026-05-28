@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo - Arsênio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game">
+        <!-- Tela Inicial -->
+        <div id="start-screen" class="screen">
+            <h1>⚗️ Quiz: Arsênio</h1>
+            <p class="subtitle">Teste seus conhecimentos!</p>
+            <button id="start-btn" onclick="startGame()">JOGAR</button>
+        </div>
+
+        <!-- Tela do Quiz -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="top-bar">
+                <div class="score-box">✓ <span id="score">0</span></div>
+                <div class="timer-box">⏱ <span id="timer">30</span></div>
+                <div class="question-count"><span id="current-q">1</span> / <span id="total-q">15</span></div>
+            </div>
+
+            <div class="question-area">
+                <h2 id="question-text"></h2>
+            </div>
+
+            <div class="options-grid">
+                <button class="option-card" id="optA" onclick="selectAnswer(0)">
+                    <span class="option-letter">A</span>
+                    <span class="option-text" id="textA"></span>
+                </button>
+                <button class="option-card" id="optB" onclick="selectAnswer(1)">
+                    <span class="option-letter">B</span>
+                    <span class="option-text" id="textB"></span>
+                </button>
+                <button class="option-card" id="optC" onclick="selectAnswer(2)">
+                    <span class="option-letter">C</span>
+                    <span class="option-text" id="textC"></span>
+                </button>
+                <button class="option-card" id="optD" onclick="selectAnswer(3)">
+                    <span class="option-letter">D</span>
+                    <span class="option-text" id="textD"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela de Resultado -->
+        <div id="result-screen" class="screen hidden">
+            <h1 id="result-title"></h1>
+            <div id="result-emoji"></div>
+            <p id="result-score"></p>
+            <p id="result-msg"></p>
+            <button onclick="restartGame()">JOGAR NOVAMENTE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
